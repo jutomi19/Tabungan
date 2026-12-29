@@ -32,7 +32,35 @@
     --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.05);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-brand); -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+
+  /* ==== BACKGROUND FULL SCREEN (AMAN iOS) ==== */
+  body {
+    background: #0f172a;
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+  .bg-full {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center 35%;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+  }
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.30) 0%, rgba(15,23,42,0.45) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .sidebar, .main-content, .mobile-nav, .fab { position: relative; z-index: 2; }
 
   #loading { position: fixed; inset: 0; background: #fff; color: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; font-weight: 700; font-size: 18px; }
   .spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
@@ -41,7 +69,7 @@
   #syncToast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--green); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); z-index: 9999; display: flex; align-items: center; gap: 8px; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   #syncToast.show { transform: translateX(-50%) translateY(0); }
 
-  .sidebar { width: 260px; background: var(--sidebar-bg); color: var(--sidebar-text); display: flex; flex-direction: column; border-right: 1px solid var(--border); z-index: 10; }
+  .sidebar { width: 260px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--sidebar-text); display: flex; flex-direction: column; border-right: 1px solid var(--border); z-index: 10; }
   .brand { padding: 24px 20px; display: flex; flex-direction: column; gap: 4px; }
   .brand-main { font-size: 22px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
   .brand-main span { color: var(--blue); }
@@ -53,49 +81,29 @@
   .nav-menu li.active { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
   .nav-menu li i { font-size: 18px; width: 20px; text-align: center; }
 
-  .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-main); }
+  .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: transparent; }
 
-  /* ==== BANNER FULL DISPLAY - AMAN UNTUK iOS ==== */
+  /* ==== TOPBAR TRANSPARAN DI ATAS BACKGROUND FULL ==== */
   .topbar {
     position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding: 28px 25px;
+    padding: 26px 25px;
     border-radius: 0 0 28px 28px;
-    overflow: hidden;
-    background: #0f172a;
-    box-shadow: var(--shadow-md);
+    background: rgba(15,23,42,0.25);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     margin-bottom: 6px;
-    min-height: 200px;
+    min-height: 120px;
   }
-  .topbar .banner-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    z-index: 0;
-    display: block;
-    pointer-events: none;
-  }
-  .topbar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(15,23,42,0.35) 0%, rgba(15,23,42,0.65) 100%);
-    z-index: 1;
-    pointer-events: none;
-  }
-  .topbar > *:not(.banner-bg) { position: relative; z-index: 2; }
   .topbar h2 {
     color: #fff;
     font-size: 24px;
     font-weight: 800;
     letter-spacing: -0.5px;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.75);
   }
   .topbar .user-profile {
     background: rgba(255,255,255,0.22);
@@ -115,7 +123,18 @@
 
   .dashboard-container { padding: 0 25px 140px 25px; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
   
-  .card { background: var(--card-bg); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border); overflow-x: auto; transition: transform 0.2s; }
+  /* Kartu transparan agar gambar tembus, teks tetap jelas */
+  .card {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(255,255,255,0.6);
+    overflow-x: auto;
+    transition: transform 0.2s;
+  }
   .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .card-header h3 { font-size: 15px; color: var(--text-main); font-weight: 800; display: flex; align-items: center; gap: 8px; }
@@ -204,8 +223,9 @@
     .fab { display: flex; }
     body { flex-direction: column; }
     .topbar {
-      min-height: 180px;
-      padding: 22px 20px 24px 20px;
+      min-height: 0;
+      height: auto;
+      padding: 20px 20px 22px 20px;
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-end;
@@ -216,13 +236,20 @@
     .topbar .user-profile { width: 100%; justify-content: space-between; }
     .dashboard-container { padding: 0 15px calc(300px + env(safe-area-inset-bottom)) 15px; gap: 15px; }
     .kpi-group { flex-direction: column; gap: 15px; }
-    .card { padding: 20px; border-radius: 20px; }
+    .card { padding: 20px; border-radius: 20px; background: rgba(255,255,255,0.85); }
     .chart-container { height: 240px !important; }
     .add-btn-wrapper { margin-bottom: 140px !important; position: relative; z-index: 10; }
   }
 </style>
 </head>
 <body>
+
+<!-- BACKGROUND FULL SCREEN -->
+<img class="bg-full"
+     src="https://i.ibb.co/bRyB6TBQ/image.png"
+     alt=""
+     onerror="this.style.display='none';document.body.style.background='linear-gradient(135deg,#0f172a,#1e293b)';">
+<div class="bg-overlay"></div>
 
 <div id="syncToast"><i class="fa-solid fa-cloud-check"></i> Data Terbaru Masuk</div>
 
@@ -256,7 +283,6 @@
 
 <main class="main-content">
   <div class="topbar">
-    <img class="banner-bg" src="https://i.ibb.co/bRyB6TBQ/image.png" alt="">
     <h2 id="page-title">Overview</h2>
     <div class="user-profile">
       <div class="greeting">
