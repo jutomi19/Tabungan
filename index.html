@@ -5,13 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <title>DuitKu ENT — Tabungan Masa Depan</title>
 
-<!-- ==================== PWA & IPHONE META TAGS ==================== -->
 <link rel="manifest" href='data:application/manifest+json,{"name":"DuitKu ENT","short_name":"DuitKu","start_url":"./index.html","display":"standalone","background_color":"%23f8fafc","theme_color":"%233b82f6","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/2489/2489756.png","sizes":"192x192","type":"image/png"},{"src":"https://cdn-icons-png.flaticon.com/512/2489/2489756.png","sizes":"512x512","type":"image/png"}]}'>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="DuitKu">
 <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2489/2489756.png">
-<!-- ============================================================== -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +17,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<!-- SDK FIREBASE UNTUK REALTIME DATABASE (VERSI 8 - COMPAT) -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 
@@ -37,16 +34,13 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-brand); -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
-  /* LOADING SCREEN & FAILSAFE */
   #loading { position: fixed; inset: 0; background: #fff; color: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; font-weight: 700; font-size: 18px; }
   .spinner { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: var(--blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* NOTIFIKASI TERSINKRONISASI */
   #syncToast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--green); color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); z-index: 9999; display: flex; align-items: center; gap: 8px; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   #syncToast.show { transform: translateX(-50%) translateY(0); }
 
-  /* === SIDEBAR (PC) === */
   .sidebar { width: 260px; background: var(--sidebar-bg); color: var(--sidebar-text); display: flex; flex-direction: column; border-right: 1px solid var(--border); z-index: 10; }
   .brand { padding: 24px 20px; display: flex; flex-direction: column; gap: 4px; }
   .brand-main { font-size: 22px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
@@ -59,7 +53,6 @@
   .nav-menu li.active { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3); }
   .nav-menu li i { font-size: 18px; width: 20px; text-align: center; }
 
-  /* === MAIN CONTENT === */
   .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-main); }
   .topbar { padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; }
   .topbar h2 { font-size: 24px; color: var(--text-main); font-weight: 800; letter-spacing: -0.5px; }
@@ -72,7 +65,6 @@
 
   .dashboard-container { padding: 0 25px 140px 25px; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
   
-  /* MODERN CARDS */
   .card { background: var(--card-bg); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-md); border: 1px solid var(--border); overflow-x: auto; transition: transform 0.2s; }
   .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
   .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -82,7 +74,6 @@
   .half-width { grid-column: span 2; }
   .one-third { grid-column: span 1; }
 
-  /* KPI WIDGETS */
   .kpi-group { display: flex; gap: 15px; flex-wrap: wrap; }
   .kpi-item { flex: 1; min-width: 160px; padding: 20px; border-radius: 20px; position: relative; overflow: hidden; }
   .kpi-item::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05; z-index: 0; }
@@ -103,7 +94,6 @@
 
   .chart-container { position: relative; height: 260px; width: 100%; }
 
-  /* TABLES */
   table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
   th { text-align: left; padding: 12px 10px; color: var(--text-muted); font-weight: 700; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--border); }
   td { padding: 16px 10px; border-bottom: 1px solid var(--border); font-weight: 600; }
@@ -116,7 +106,6 @@
   .badge.gray { background: #f1f5f9; color: #475569; }
   .badge.gold { background: #fef3c7; color: #92400e; }
 
-  /* BUTTONS */
   .btn { padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; font-size: 14px; font-weight: 700; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-brand); }
   .btn-primary { background: var(--text-main); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); }
   .btn-primary:hover { background: #1e293b; transform: translateY(-2px); }
@@ -126,7 +115,6 @@
   .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 8px; }
   .btn-link { background: #e0f2fe; color: #0284c7; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 
-  /* MODAL */
   .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 1000; }
   .modal-overlay.on { display: flex; }
   .modal-content { background: #fff; width: 500px; max-width: 90%; border-radius: 24px; padding: 30px; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
@@ -147,17 +135,14 @@
   .tag i { cursor: pointer; color: #94a3b8; transition: 0.2s; }
   .tag i:hover { color: var(--red); }
 
-  /* === MOBILE NAV === */
   .mobile-nav { display: none; position: fixed; bottom: 20px; left: 10px; right: 10px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.1); border-radius: 24px; z-index: 900; justify-content: space-around; padding: 10px 2px; }
   .mobile-nav li { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: var(--text-muted); cursor: pointer; font-weight: 700; padding: 4px 2px; transition: 0.2s; border-radius: 12px; flex: 1; text-align: center; }
   .mobile-nav li i { font-size: 18px; margin-bottom: 2px; }
   .mobile-nav li.active { color: var(--blue); background: #eff6ff; }
 
-  /* === FAB === */
   .fab { display: none; position: fixed; right: 20px; bottom: 110px; width: 60px; height: 60px; background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; border-radius: 50%; border: none; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4); font-size: 24px; cursor: pointer; z-index: 950; align-items: center; justify-content: center; transition: 0.2s; }
   .fab:active { transform: scale(0.9); }
 
-  /* === RESPONSIVE === */
   @media (max-width: 1024px) {
     .dashboard-container { grid-template-columns: 1fr; }
     .full-width, .half-width, .one-third { grid-column: span 1; }
@@ -170,29 +155,23 @@
     body { flex-direction: column; }
     .topbar { padding: 20px; flex-direction: column; align-items: flex-start; gap: 15px; }
     .user-profile { width: 100%; justify-content: space-between; }
-    
     .dashboard-container { padding: 0 15px calc(300px + env(safe-area-inset-bottom)) 15px; gap: 15px; }
-    
     .kpi-group { flex-direction: column; gap: 15px; }
     .card { padding: 20px; border-radius: 20px; }
     .chart-container { height: 240px !important; }
-    
     .add-btn-wrapper { margin-bottom: 140px !important; position: relative; z-index: 10; }
   }
 </style>
 </head>
 <body>
 
-<!-- NOTIFIKASI TERSINKRONISASI -->
 <div id="syncToast"><i class="fa-solid fa-cloud-check"></i> Data Terbaru Masuk</div>
 
-<!-- LOADING SCREEN & FAILSAFE CONTAINER -->
 <div id="loading">
   <div class="spinner"></div>
   <div id="loading-text">Menyiapkan Dashboard...</div>
 </div>
 
-<!-- SIDEBAR (Tampil di PC) -->
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-main"><i class="fa-solid fa-chart-pie" style="color: var(--blue);"></i> DuitKu <span>ENT</span></div>
@@ -216,7 +195,6 @@
   </div>
 </aside>
 
-<!-- MAIN CONTENT -->
 <main class="main-content">
   <div class="topbar">
     <h2 id="page-title">Overview</h2>
@@ -231,10 +209,8 @@
   <div class="dashboard-container" id="app"></div>
 </main>
 
-<!-- FAB & NAV MOBILE -->
 <button class="fab" onclick="openTx(null)"><i class="fa-solid fa-plus"></i></button>
 
-<!-- SEMUA MENU SEKARANG MUNCUL DI HP -->
 <ul class="mobile-nav" id="nav-mobile">
   <li class="active" data-tab="dash"><i class="fa-solid fa-border-all"></i> Home</li>
   <li data-tab="tx"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transaksi</li>
@@ -245,7 +221,6 @@
   <li data-tab="settings"><i class="fa-solid fa-gear"></i> Setelan</li>
 </ul>
 
-<!-- MODAL -->
 <div class="modal-overlay" id="modal">
   <div class="modal-content" id="modal-content"></div>
 </div>
@@ -326,7 +301,6 @@ function syncRealtime() {
       if (doc.exists) {
         const cloudData = doc.data();
         
-        // Ambil data dari 'savings' (laci lama) jika 'investments' (laci baru) kosong
         if (!cloudData.investments && cloudData.savings) {
             cloudData.investments = cloudData.savings;
         }
@@ -407,7 +381,6 @@ function monthStats(month) {
   return { list, inc, exp, net: inc - exp };
 }
 
-// === DASHBOARD VIEW ===
 function viewDash() {
   const { inc, exp, net, list } = monthStats(curMonth);
   
@@ -476,7 +449,6 @@ function viewDash() {
   `;
 }
 
-// VIEW LAINNYA
 function viewTx() {
   const list = db.tx.filter(t => String(t.date).startsWith(curMonth))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ts || 0) - (a.ts || 0)));
@@ -496,8 +468,8 @@ function viewTx() {
             <tr>
               <td>${fmtDate(t.date)}</td>
               <td>${esc(t.note || '-')}</td>
-              <td>${esc(accName(t.acc))}</td>
-              <td><span class="badge blue">${esc(catName(t.cat))}</span></td>
+              <td>${t.pairId ? `${esc(accName(t.acc))} → ${esc(accName(t.to))}` : esc(accName(t.acc))}</td>
+              <td>${t.pairId ? '<span class="badge gold">Transfer</span>' : `<span class="badge blue">${esc(catName(t.cat))}</span>`}</td>
               <td class="${t.type === 'masuk' ? 'pos' : 'neg'}" style="font-weight:800;">${t.type === 'masuk' ? '+' : '−'}${fmt(t.amt)}</td>
               <td><button class="btn btn-outline btn-sm" onclick="openTx('${t.id}')"><i class="fa-solid fa-pen"></i></button></td>
             </tr>
@@ -507,10 +479,8 @@ function viewTx() {
     </div>`;
 }
 
-// === FITUR DOMPET DENGAN TOMBOL ATAS & BAWAH ===
 function viewAcc() {
   return `
-    <!-- Tombol Tambah di Atas (Anti Scroll) -->
     <div class="card full-width" style="padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
       <h3 style="font-size: 16px; margin: 0; font-weight: 800; color: var(--text-main);">Daftar Dompet</h3>
       <button class="btn btn-primary btn-sm" onclick="openAcc(null)"><i class="fa-solid fa-plus"></i> Tambah</button>
@@ -526,18 +496,15 @@ function viewAcc() {
         <div style="font-size:26px; font-weight:800; letter-spacing:-1px;" class="${accBal(a.id) < 0 ? 'neg' : ''}">${fmt(accBal(a.id))}</div>
       </div>`).join('')}
     
-    <!-- Tombol Tambah di Bawah (Dengan Jarak Ekstra) -->
     <div class="card full-width add-btn-wrapper" style="border:none; box-shadow:none; padding:0; background:transparent; margin-top: 10px;">
       <button class="btn btn-outline" style="width:100%; background:#fff; padding:20px; border-radius:20px; box-shadow:var(--shadow-sm);" onclick="openAcc(null)"><i class="fa-solid fa-plus"></i> Tambah Dompet Baru</button>
     </div>
   `;
 }
 
-// === FITUR INVESTASI DENGAN AKUMULASI BERAT/UKURAN ===
 function viewInvestments() {
   const totalEst = totalInvestment();
   
-  // Akumulasi Aset
   let totalGold = 0;
   let totalProperty = 0;
   
@@ -811,35 +778,88 @@ function backupData() { const blob = new Blob([JSON.stringify(db, null, 2)], { t
 function resetData() { if(!confirm('ANDA YAKIN? Seluruh data akan dihapus permanen dari Cloud!')) return; if(!confirm('Konfirmasi terakhir: Mulai dari nol?')) return; db = seedDB(); save(); }
 
 function openTx(id) {
-  const t = id ? { ...db.tx.find(x => x.id === id) } : { id: '', type: 'keluar', date: todayStr(), acc: db.accounts[0] ? db.accounts[0].id : '', to: '', cat: '', amt: '', note: '', by: db.members[0] || '' };
+  const t = id ? { ...db.tx.find(x => x.id === id) } : { id: '', type: 'keluar', date: todayStr(), acc: db.accounts[0] ? db.accounts[0].id : '', to: db.accounts[1] ? db.accounts[1].id : '', cat: '', amt: '', note: '', by: db.members[0] || '' };
   const currentCatName = t.cat ? catName(t.cat) : '';
   const catSuggestions = db.cats.filter(c => c.t === (t.type === 'masuk' ? 'masuk' : 'keluar')).map(c => `<option value="${esc(c.n)}"></option>`).join('');
   const accOpts = db.accounts.map(a => `<option value="${a.id}" ${a.id === t.acc ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  const toOpts = db.accounts.map(a => `<option value="${a.id}" ${a.id === t.to ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
   const memOpts = db.members.map(m => `<option ${m === t.by ? 'selected' : ''}>${esc(m)}</option>`).join('');
+  const isTransfer = t.type === 'transfer';
   $modalContent.innerHTML = `
     <h3>${id ? 'Edit' : 'Tambah'} Transaksi</h3>
-    <div class="form-group"><label>Jenis Transaksi</label><select id="fType"><option value="keluar" ${t.type === 'keluar' ? 'selected' : ''}>Pengeluaran</option><option value="masuk" ${t.type === 'masuk' ? 'selected' : ''}>Pemasukan</option></select></div>
+    <div class="form-group"><label>Jenis Transaksi</label><select id="fType">
+      <option value="keluar" ${t.type === 'keluar' ? 'selected' : ''}>Pengeluaran</option>
+      <option value="masuk" ${t.type === 'masuk' ? 'selected' : ''}>Pemasukan</option>
+      <option value="transfer" ${t.type === 'transfer' ? 'selected' : ''}>Transfer Antar Dompet</option>
+    </select></div>
     <div class="form-group"><label>Nominal (Rp)</label><input id="fAmt" type="number" value="${t.amt || ''}" placeholder="0"></div>
     <div class="form-group"><label>Tanggal</label><input id="fDate" type="date" value="${t.date}"></div>
-    <div class="form-group"><label>Dompet</label><select id="fAcc">${accOpts}</select></div>
-    <div class="form-group" id="wrapCat"><label>Kategori</label><input id="fCat" type="text" list="catList" value="${esc(currentCatName)}" placeholder="Ketik..."><datalist id="catList">${catSuggestions}</datalist></div>
+
+    <div class="form-group" id="wrapAcc"><label id="lblAcc">Dompet</label><select id="fAcc">${accOpts}</select></div>
+
+    <div class="form-group" id="wrapTo" style="display:${isTransfer ? 'block' : 'none'};"><label>Dompet Tujuan</label><select id="fTo">${toOpts}</select></div>
+
+    <div class="form-group" id="wrapCat" style="display:${isTransfer ? 'none' : 'block'};"><label>Kategori</label><input id="fCat" type="text" list="catList" value="${esc(currentCatName)}" placeholder="Ketik..."><datalist id="catList">${catSuggestions}</datalist></div>
+
     <div class="form-group"><label>Oleh</label><select id="fBy">${memOpts}</select></div>
     <div class="form-group"><label>Catatan</label><input id="fNote" type="text" value="${esc(t.note || '')}" placeholder="Opsional"></div>
     <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal()">Batal</button><button class="btn btn-primary" onclick="submitTx('${id || ''}')">Simpan</button></div>
     ${id ? `<button class="btn btn-danger" style="margin-top:15px; width:100%;" onclick="deleteTx('${id}')">Hapus</button>` : ''}
   `;
   $modal.classList.add('on');
-  document.getElementById('fType').addEventListener('change', e => { const type = e.target.value; document.getElementById('catList').innerHTML = db.cats.filter(c => c.t === (type === 'masuk' ? 'masuk' : 'keluar')).map(c => `<option value="${esc(c.n)}"></option>`).join(''); document.getElementById('fCat').value = ''; });
+  document.getElementById('fType').addEventListener('change', e => {
+    const type = e.target.value;
+    const isT = type === 'transfer';
+    document.getElementById('wrapTo').style.display = isT ? 'block' : 'none';
+    document.getElementById('wrapCat').style.display = isT ? 'none' : 'block';
+    document.getElementById('lblAcc').textContent = isT ? 'Dompet Asal' : 'Dompet';
+    if (!isT) {
+      document.getElementById('catList').innerHTML = db.cats.filter(c => c.t === (type === 'masuk' ? 'masuk' : 'keluar')).map(c => `<option value="${esc(c.n)}"></option>`).join('');
+      document.getElementById('fCat').value = '';
+    }
+  });
 }
+
 function submitTx(id) {
   const amt = Math.abs(parseFloat(document.getElementById('fAmt').value) || 0); if (!amt) return alert('Nominal wajib diisi');
-  const type = document.getElementById('fType').value; const catInput = document.getElementById('fCat').value.trim(); let catId = '';
+  const type = document.getElementById('fType').value;
+  const date = document.getElementById('fDate').value;
+  const by = document.getElementById('fBy').value;
+  const note = document.getElementById('fNote').value.trim();
+
+  if (type === 'transfer') {
+    const from = document.getElementById('fAcc').value;
+    const to = document.getElementById('fTo').value;
+    if (!from || !to) return alert('Pilih dompet asal dan tujuan');
+    if (from === to) return alert('Dompet asal dan tujuan tidak boleh sama');
+
+    if (id) {
+      const old = db.tx.find(x => x.id === id);
+      const pairId = old && old.pairId;
+      db.tx = db.tx.filter(x => x.id !== id && (!pairId || x.pairId !== pairId));
+    }
+
+    const pairId = uid();
+    db.tx.push({ id: uid(), type: 'keluar', date, acc: from, to, cat: '', amt, note: note || 'Transfer', by, ts: Date.now(), pairId });
+    db.tx.push({ id: uid(), type: 'masuk',  date, acc: to,   to: from, cat: '', amt, note: note || 'Transfer', by, ts: Date.now(), pairId });
+
+    save(); closeModal(); return;
+  }
+
+  const catInput = document.getElementById('fCat').value.trim(); let catId = '';
   if (catInput) { let existingCat = db.cats.find(c => c.n.toLowerCase() === catInput.toLowerCase() && c.t === type); if (!existingCat) { existingCat = { id: uid(), n: catInput, t: type }; db.cats.push(existingCat); } catId = existingCat.id; }
-  const obj = { id: id || uid(), type, date: document.getElementById('fDate').value, acc: document.getElementById('fAcc').value, cat: catId, amt, note: document.getElementById('fNote').value.trim(), by: document.getElementById('fBy').value, ts: Date.now() };
+  const obj = { id: id || uid(), type, date, acc: document.getElementById('fAcc').value, cat: catId, amt, note, by, ts: Date.now() };
   const i = db.tx.findIndex(x => x.id === obj.id); if (i >= 0) db.tx[i] = obj; else db.tx.push(obj);
   save(); closeModal();
 }
-function deleteTx(id) { if (!confirm('Hapus transaksi ini?')) return; db.tx = db.tx.filter(x => x.id !== id); save(); closeModal(); }
+
+function deleteTx(id) {
+  if (!confirm('Hapus transaksi ini?')) return;
+  const t = db.tx.find(x => x.id === id);
+  const pairId = t && t.pairId;
+  db.tx = db.tx.filter(x => x.id !== id && (!pairId || x.pairId !== pairId));
+  save(); closeModal();
+}
 
 function openAcc(id) {
   const a = id ? { ...db.accounts.find(x => x.id === id) } : { id: '', name: '', type: 'bank', open: 0 };
