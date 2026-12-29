@@ -30,8 +30,6 @@
     --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
     --shadow-md: 0 10px 25px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
     --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.05);
-
-    --banner-img: url('https://i.ibb.co/1Jpq01q7/image.png');
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-brand); -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg-main); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
@@ -57,44 +55,57 @@
 
   .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-main); }
 
-  /* ==== BANNER FULL DISPLAY (iOS friendly) ==== */
+  /* ==== BANNER FULL DISPLAY - AMAN UNTUK iOS ==== */
   .topbar {
     position: relative;
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 15px;
-    padding: 26px 25px;
-    min-height: 220px;
+    padding: 28px 25px;
     border-radius: 0 0 28px 28px;
     overflow: hidden;
-    background-color: #0f172a;
-    background-image: var(--banner-img);
-    background-size: cover;
-    background-position: center 30%;
-    background-repeat: no-repeat;
+    background: #0f172a;
     box-shadow: var(--shadow-md);
     margin-bottom: 6px;
+    min-height: 200px;
   }
-  .topbar::before {
+  .topbar .banner-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+  }
+  .topbar::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(15,23,42,0.55) 100%);
-    z-index: 0;
+    background: linear-gradient(180deg, rgba(15,23,42,0.35) 0%, rgba(15,23,42,0.65) 100%);
+    z-index: 1;
+    pointer-events: none;
   }
-  .topbar > * { position: relative; z-index: 1; }
-  .topbar h2 { color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+  .topbar > *:not(.banner-bg) { position: relative; z-index: 2; }
+  .topbar h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  }
   .topbar .user-profile {
-    background: rgba(255,255,255,0.20);
+    background: rgba(255,255,255,0.22);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.35);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
   }
-  .topbar .greeting .welcome { color: rgba(255,255,255,0.90); }
-  .topbar .greeting .future { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-  /* ============================================ */
+  .topbar .greeting .welcome { color: rgba(255,255,255,0.92); }
+  .topbar .greeting .future { color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
 
   .user-profile { display: flex; align-items: center; gap: 15px; background: #fff; padding: 8px 16px; border-radius: 99px; box-shadow: var(--shadow-sm); }
   .greeting { text-align: right; line-height: 1.3; }
@@ -193,16 +204,13 @@
     .fab { display: flex; }
     body { flex-direction: column; }
     .topbar {
-      min-height: 0;
-      height: auto;
-      padding: 20px 20px 26px 20px;
+      min-height: 180px;
+      padding: 22px 20px 24px 20px;
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-end;
       gap: 12px;
       border-radius: 0 0 24px 24px;
-      background-size: cover;
-      background-position: center 25%;
     }
     .topbar h2 { font-size: 22px; }
     .topbar .user-profile { width: 100%; justify-content: space-between; }
@@ -215,8 +223,6 @@
 </style>
 </head>
 <body>
-
-<img src="https://i.ibb.co/1Jpq01q7/image.png" style="display:none" alt="">
 
 <div id="syncToast"><i class="fa-solid fa-cloud-check"></i> Data Terbaru Masuk</div>
 
@@ -250,6 +256,7 @@
 
 <main class="main-content">
   <div class="topbar">
+    <img class="banner-bg" src="https://i.ibb.co/1Jpq01q7/image.png" alt="">
     <h2 id="page-title">Overview</h2>
     <div class="user-profile">
       <div class="greeting">
